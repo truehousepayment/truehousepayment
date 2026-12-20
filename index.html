@@ -1,165 +1,216 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="IeMBO-JuMiKAcyD-Y7RPiMshs3I_xnaVbDfq-G3TXXY" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>True Homebuyer Cost & Payoff Calculator</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f4f6f9; color: #1e293b; margin: 0; padding: 20px; }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 24px; }
-    header h1 { margin: 0 0 8px; font-size: 28px; color: #0f172a; }
-    header p { margin: 0; color: #475569; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    .field { margin-bottom: 16px; }
-    label { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-    input[type="number"], input[type="range"] { width: 100%; }
-    input[type="number"] { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
-    .total-box { background: #0f172a; color: #fff; padding: 20px; border-radius: 10px; text-align: center; margin-bottom: 18px; }
-    .total-box .amount { font-size: 36px; font-weight: 800; margin: 4px 0; color: #38bdf8; }
-    .breakdown { list-style: none; padding: 0; margin: 0 0 18px; }
-    .breakdown li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 15px; }
-    .savings-box { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 14px; border-radius: 8px; font-size: 14px; margin-bottom: 18px; }
-    .cta-btn { display: block; width: 100%; text-align: center; background: #16a34a; color: #fff; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 8px; font-size: 16px; margin-bottom: 10px; }
-    .cta-btn:hover { background: #15803d; }
-    .cta-sub { display: block; text-align: center; font-size: 12px; color: #64748b; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f7f6;
+      color: #1f2933;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.75rem;
+      color: #102a43;
+    }
+    p.subtitle {
+      color: #486581;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 650px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .results-box {
+      background: #f0f4f8;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #d9e2ec;
+    }
+    .total-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #486581;
+      font-weight: 700;
+    }
+    .total-amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0b6e4f;
+      margin: 6px 0;
+    }
+    .breakdown {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0;
+      border-top: 1px solid #bcccdc;
+    }
+    .breakdown li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #d9e2ec;
+      font-size: 0.95rem;
+    }
+    .savings-note {
+      background: #e6fffa;
+      border-left: 4px solid #0b6e4f;
+      padding: 12px;
+      font-size: 0.92rem;
+      border-radius: 4px;
+      margin-top: 14px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>True Homebuyer Monthly Cost Calculator</h1>
-      <p>See what a home really costs per month—including hidden expenses—and how extra payments save thousands.</p>
-    </header>
+    <h1>True Homebuyer Monthly Cost Calculator</h1>
+    <p class="subtitle">See your real monthly house payment—including taxes, insurance, PMI, and extra principal savings.</p>
 
     <div class="grid">
-      <div class="card">
+      <div>
         <div class="field">
-          <label>Home Price ($)</label>
-          <input type="number" id="price" value="350000" step="5000" />
+          <label for="price">Home Price ($)</label>
+          <input type="number" id="price" value="350000" min="10000" step="1000" />
         </div>
+
         <div class="field">
-          <label>Down Payment (%) <span id="dpDollar">$35,000</span></label>
-          <input type="range" id="downPct" min="0" max="50" value="10" />
+          <label for="downPct">
+            <span>Down Payment (%)</span>
+            <span id="downDollar">$35,000</span>
+          </label>
+          <input type="number" id="downPct" value="10" min="0" max="100" step="0.5" />
         </div>
+
         <div class="field">
-          <label>Interest Rate (%)</label>
-          <input type="number" id="rate" value="6.5" step="0.1" />
+          <label for="rate">Interest Rate (%)</label>
+          <input type="number" id="rate" value="6.5" min="0.1" max="25" step="0.125" />
         </div>
+
         <div class="field">
-          <label>Loan Term (Years)</label>
-          <input type="number" id="term" value="30" />
+          <label for="term">Loan Term (Years)</label>
+          <input type="number" id="term" value="30" min="5" max="40" step="5" />
         </div>
+
         <div class="field">
-          <label>Property Tax + Insurance ($/mo)</label>
-          <input type="number" id="taxIns" value="470" />
+          <label for="taxIns">Property Tax + Insurance ($/mo)</label>
+          <input type="number" id="taxIns" value="470" min="0" step="10" />
         </div>
+
         <div class="field">
-          <label>Est. Maintenance & Utilities ($/mo)</label>
-          <input type="number" id="hidden" value="350" />
-        </div>
-        <div class="field">
-          <label>Extra Monthly Principal Payment ($) <span id="extraLabel">$100</span></label>
-          <input type="range" id="extra" min="0" max="1000" step="25" value="100" />
+          <label for="extra">Extra Monthly Principal ($)</label>
+          <input type="number" id="extra" value="100" min="0" step="25" />
         </div>
       </div>
 
-      <div class="card">
-        <div class="total-box">
-          <div>True All-In Monthly Cost</div>
-          <div class="amount" id="trueTotal">$0</div>
-          <small>Includes mortgage, taxes, insurance, PMI & upkeep</small>
-        </div>
+      <div class="results-box">
+        <div class="total-label">True All-In Monthly Cost</div>
+        <div class="total-amount" id="totalMonthly">$0</div>
+        <small style="color:#486581;">Includes principal, interest, taxes, insurance &amp; PMI</small>
 
         <ul class="breakdown">
-          <li><span>Principal & Interest</span><strong id="piOut">$0</strong></li>
-          <li><span>Property Tax & Insurance</span><strong id="tiOut">$0</strong></li>
-          <li><span>Est. PMI (if under 20% down)</span><strong id="pmiOut">$0</strong></li>
-          <li><span>Maintenance & Utilities</span><strong id="hidOut">$0</strong></li>
-          <li><span>Extra Principal Payment</span><strong id="extOut">$0</strong></li>
+          <li><span>Principal &amp; Interest</span><strong id="outPI">$0</strong></li>
+          <li><span>Property Tax &amp; Insurance</span><strong id="outTaxIns">$0</strong></li>
+          <li><span>Private Mortgage Insurance (PMI)</span><strong id="outPMI">$0</strong></li>
+          <li><span>Extra Principal Payment</span><strong id="outExtra">$0</strong></li>
         </ul>
 
-        <div class="savings-box" id="savingsBox">
+        <div class="savings-note" id="savingsText">
           Adding $100/mo saves $0 in interest and pays off your home 0 years early.
         </div>
-
-        <!-- REPLACE THIS LINK WITH YOUR GUMROAD OR AFFILIATE LINK -->
-        <a href="https://gumroad.com" target="_blank" class="cta-btn">
-          Get the First-Time Homebuyer Budget Tracker ($7)
-        </a>
-        <span class="cta-sub">Instant spreadsheet download · Compare closing costs & hidden fees</span>
       </div>
     </div>
   </div>
 
   <script>
-    const ids = ['price', 'downPct', 'rate', 'term', 'taxIns', 'hidden', 'extra'];
-    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+    const fmt = (n) => "$" + Math.round(n).toLocaleString();
 
-    function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+    function calculate() {
+      const price = Math.max(0, parseFloat(document.getElementById("price").value) || 0);
+      const downPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("downPct").value) || 0));
+      const annualRate = Math.max(0, parseFloat(document.getElementById("rate").value) || 0);
+      const years = Math.max(1, parseInt(document.getElementById("term").value) || 30);
+      const taxIns = Math.max(0, parseFloat(document.getElementById("taxIns").value) || 0);
+      const extra = Math.max(0, parseFloat(document.getElementById("extra").value) || 0);
 
-    function calc() {
-      const price = +document.getElementById('price').value || 0;
-      const downPct = +document.getElementById('downPct').value || 0;
-      const rate = (+document.getElementById('rate').value || 0) / 100 / 12;
-      const termYears = +document.getElementById('term').value || 30;
-      const months = termYears * 12;
-      const taxIns = +document.getElementById('taxIns').value || 0;
-      const hidden = +document.getElementById('hidden').value || 0;
-      const extra = +document.getElementById('extra').value || 0;
+      const downAmount = price * (downPct / 100);
+      const loan = Math.max(0, price - downAmount);
+      document.getElementById("downDollar").textContent = fmt(downAmount);
 
-      const downAmt = price * (downPct / 100);
-      const loan = Math.max(0, price - downAmt);
-      document.getElementById('dpDollar').textContent = downPct + '% (' + fmt(downAmt) + ')';
-      document.getElementById('extraLabel').textContent = fmt(extra);
-
+      const r = (annualRate / 100) / 12;
+      const n = years * 12;
       let pi = 0;
-      if (loan > 0 && rate > 0) {
-        pi = loan * (rate * Math.pow(1 + rate, months)) / (Math.pow(1 + rate, months) - 1);
-      } else if (loan > 0) {
-        pi = loan / months;
+      if (loan > 0) {
+        pi = r > 0 ? (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : loan / n;
       }
 
-      const pmi = downPct < 20 ? (loan * 0.007) / 12 : 0;
-      const trueTotal = pi + taxIns + pmi + hidden + extra;
+      // Standard PMI estimate (~0.75% annually) when down payment is under 20%
+      const pmi = (loan > 0 && downPct < 20) ? (loan * 0.0075) / 12 : 0;
+      const total = pi + taxIns + pmi + extra;
 
-      document.getElementById('trueTotal').textContent = fmt(trueTotal);
-      document.getElementById('piOut').textContent = fmt(pi);
-      document.getElementById('tiOut').textContent = fmt(taxIns);
-      document.getElementById('pmiOut').textContent = fmt(pmi);
-      document.getElementById('hidOut').textContent = fmt(hidden);
-      document.getElementById('extOut').textContent = fmt(extra);
+      document.getElementById("totalMonthly").textContent = fmt(total);
+      document.getElementById("outPI").textContent = fmt(pi);
+      document.getElementById("outTaxIns").textContent = fmt(taxIns);
+      document.getElementById("outPMI").textContent = fmt(pmi);
+      document.getElementById("outExtra").textContent = fmt(extra);
 
-      // Calculate extra payment savings
-      let bal1 = loan, int1 = 0, m1 = 0;
-      while (bal1 > 0 && m1 < months) {
-        let i = bal1 * rate;
-        int1 += i;
-        bal1 -= (pi - i);
-        m1++;
+      // Payoff savings simulation
+      let bal = loan;
+      let monthsWithExtra = 0;
+      let interestWithExtra = 0;
+      while (bal > 0.01 && monthsWithExtra < n) {
+        const interest = bal * r;
+        interestWithExtra += interest;
+        const principalPaid = Math.min(bal, (pi - interest) + extra);
+        bal -= principalPaid;
+        monthsWithExtra++;
       }
 
-      let bal2 = loan, int2 = 0, m2 = 0;
-      while (bal2 > 0 && m2 < months) {
-        let i = bal2 * rate;
-        int2 += i;
-        bal2 -= (pi + extra - i);
-        m2++;
-      }
+      const regularInterest = Math.max(0, (pi * n) - loan);
+      const interestSaved = Math.max(0, regularInterest - interestWithExtra);
+      const yearsSaved = Math.max(0, (n - monthsWithExtra) / 12).toFixed(1);
 
-      const savedInt = Math.max(0, int1 - int2);
-      const savedYrs = Math.max(0, (m1 - m2) / 12).toFixed(1);
-      document.getElementById('savingsBox').innerHTML =
-        extra > 0
-          ? `<strong>Smart Move:</strong> Adding <strong>${fmt(extra)}/mo</strong> saves <strong>${fmt(savedInt)}</strong> in interest and cuts <strong>${savedYrs} years</strong> off your loan!`
-          : `Slide <strong>Extra Monthly Principal Payment</strong> above $0 to see how much interest you can save.`;
+      document.getElementById("savingsText").textContent =
+        `Adding ${fmt(extra)}/mo saves ${fmt(interestSaved)} in interest and pays off your home ${yearsSaved} years early.`;
     }
-    calc();
+
+    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", calculate));
+    calculate();
   </script>
 </body>
 </html>
-
